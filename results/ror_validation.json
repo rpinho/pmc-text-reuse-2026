@@ -1,0 +1,8 @@
+{
+ "papers_with_embedded_ror": 3699,
+ "matched": 3258,
+ "coverage": 0.8807785888077859,
+ "correct": 2771,
+ "precision": 0.8505217925107428,
+ "gate_precision_ge_0.90": false
+}

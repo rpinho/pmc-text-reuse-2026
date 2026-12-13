@@ -1,0 +1,10 @@
+{
+ "n": 998260,
+ "unknown_country_n": 234976,
+ "in_country_table_n": 760811,
+ "embedded_ror_n": 77710,
+ "countries_n_ge_100": 120,
+ "institutions_n_ge_50": 314,
+ "institutions_zero_flags": 289,
+ "institutions_max_flags": 2
+}

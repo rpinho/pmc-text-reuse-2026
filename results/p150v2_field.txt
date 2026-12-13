@@ -1,0 +1,16 @@
+                                       field    n  k  pct   lo   hi
+                       F01 Multidisciplinary 4999  3 0.06 0.02 0.18
+                                F02 Oncology 4995 15 0.30 0.18 0.49
+               F03 Neuroscience & Psychology 4994  8 0.16 0.08 0.32
+              F04 Cardiovascular & Metabolic 4994 12 0.24 0.14 0.42
+    F05 Microbiology, Infection & Immunology 4995  8 0.16 0.08 0.32
+      F06 Molecular & Cell Biology, Genetics 4999  9 0.18 0.09 0.34
+      F07 Chemistry, Materials & Engineering 5000  5 0.10 0.04 0.23
+F08 Ecology, Environment, Agriculture & Food 4997  2 0.04 0.01 0.15
+         F09 Public Health & Health Services 4992  6 0.12 0.06 0.26
+               F10 Clinical Medicine (other) 4989 17 0.34 0.21 0.55
+chi2 25.8 p 0.0022065112132466434
+nonoverlap pairs 3
+Year   2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+sum       7     8     7     7    11    10    10    11     7     5     2
+count  2207  2327  2699  3227  4395  5442  6240  5608  5416  6408  5985

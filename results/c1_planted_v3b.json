@@ -1,0 +1,29 @@
+{
+ "verbatim": {
+  "n": 150,
+  "retrieved": 147,
+  "implant_located": 150,
+  "recovered_retrieval_and_implant_A3": 147,
+  "rate": 0.98,
+  "median_implant_tokens": 139.0,
+  "implant_tokens_ge_150": 9,
+  "median_implant_cov_frac_located": 1.0,
+  "retrieved_and_whole_query_count_ge_150": 7
+ },
+ "edited": {
+  "n": 150,
+  "retrieved": 121,
+  "implant_located": 150,
+  "recovered_retrieval_and_implant_A3": 103,
+  "rate": 0.6866666666666666,
+  "median_implant_tokens": 138.0,
+  "implant_tokens_ge_150": 13,
+  "median_implant_cov_frac_located": 0.625,
+  "retrieved_and_whole_query_count_ge_150": 0
+ },
+ "bars_A3": {
+  "verbatim": 0.95,
+  "edited": 0.8
+ },
+ "pass": false
+}

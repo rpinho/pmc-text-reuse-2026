@@ -1,0 +1,22 @@
+{
+ "verbatim": {
+  "n": 150,
+  "recovered_A3": 149,
+  "rate_A3": 0.9933333333333333,
+  "reach_150_tokens": 7,
+  "median_implant_tokens": 139.0,
+  "median_cov_frac": 1.0
+ },
+ "edited": {
+  "n": 150,
+  "recovered_A3": 116,
+  "rate_A3": 0.7733333333333333,
+  "reach_150_tokens": 0,
+  "median_implant_tokens": 138.0,
+  "median_cov_frac": 0.625
+ },
+ "bars_A3": {
+  "verbatim": 0.95,
+  "edited": 0.8
+ }
+}

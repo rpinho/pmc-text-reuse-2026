@@ -1,0 +1,17 @@
+{
+ "jobs": 220,
+ "unsure": 1,
+ "failed_calls": 0,
+ "pooled_precision": 0.685,
+ "pooled_lo": 0.621,
+ "pooled_hi": 0.743,
+ "verdicts": {
+  "PLAGIARISM_LIKE": 150,
+  "BOILERPLATE_OR_STANDARD": 40,
+  "QUOTATION_OR_ATTRIBUTED": 16,
+  "SELF_OR_GROUP_REUSE": 7,
+  "OTHER_LEGIT": 5,
+  "UNSURE": 1,
+  "SAME_WORK_OR_NOTICE": 1
+ }
+}

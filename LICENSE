@@ -1,0 +1,14 @@
+Copyright (c) 2026 Ricardo Pinho
+
+The original code, text and derived aggregate tables in this repository are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+This licence covers only original contributions. It does not relicense any third-party material:
+
+- PubMed Central articles. This repository contains no article text. The analysis read articles from the NCBI PMC
+  Article Datasets on AWS Open Data (https://pmc.ncbi.nlm.nih.gov/tools/textmining/), which mix the PMC Open Access
+  subset, author manuscripts and other collections under article-specific terms. data/ lists the sampled PMCIDs
+  with their version key, year and field, and no outcomes. Short excerpts of article text were shown to an external AI model (the pair referee)
+  during the analysis; they are not redistributed here.
+- Retraction Watch database, via Crossref (CC0). Used for control C2; not redistributed.
+- ROR registry v2.16 (CC0; doi:10.5281/zenodo.24378467). Used for affiliation checks; not redistributed.

@@ -1,0 +1,19 @@
+{
+ "verbatim": {
+  "recovered": 147,
+  "n": 150,
+  "rate": 0.98,
+  "median_cov_frac": 1.0
+ },
+ "edited": {
+  "recovered": 118,
+  "n": 150,
+  "rate": 0.7866666666666666,
+  "median_cov_frac": 0.6630501851090087
+ },
+ "bars": {
+  "verbatim": 0.95,
+  "edited": 0.8
+ },
+ "pass": false
+}

@@ -1,0 +1,166 @@
+FREEZE: text reuse and plagiarism by field, country, institution and year (pilot v1)
+Frozen 2026-12-11, before any text-reuse computation. Changes after this point are dated amendments in
+NOTES.md and never rewrite this file.
+
+0. Question
+   Among recent open-access biomedical and adjacent papers, how often does a paper contain substantial verbatim
+   text that also appears in an earlier paper by different authors that it does not cite? How does that rate differ
+   by field, country, institution and year? Text recycling by common authors is reported alongside as a separate
+   category and is never called plagiarism.
+
+1. Corpora
+   Q (query set): the 50,000-paper stratified PMC OA sample from paper_forensics_1211/data/sample.csv. It has
+     5,000 papers per field F01-F10 (journal-MeSH rules in code/sample.py), publication years 2016-2026, and seed
+     1211. It was drawn on 2026-12-11 for an unrelated RNG pilot, before any text-reuse work, so its selection
+     is independent of text reuse. Copied as data/q_sample.csv; its sha256 is recorded in NOTES.md.
+     Q text = JATS XML from s3://pmc-oa-opendata/<PMCID.v>/<PMCID.v>.xml (latest version).
+   R (reference corpus): every PMCID in the 2026-12-11T01-00Z PMC Article Datasets inventory, latest version
+     (9,429,643 PMCIDs; s3://pmc-oa-opendata), using the plain-text file <PMCID.v>.txt. That covers OA, author
+     manuscripts and historical OCR. Q is a subset of R.
+   Not in the pilot: Europe PMC (its OA full text largely duplicates PMC) and arXiv (licences vary). Both are
+   recorded as limitations.
+
+2. Text preparation
+   Q: the abstract plus body <p> text. Removed:
+     - everything in <back> (references, acknowledgements, footnotes, funding, conflict of interest, author
+       contributions, data availability);
+     - table-wrap, fig and caption elements;
+     - disp-quote and disp-formula;
+     - inline spans inside paired quotation marks (" ", “ ”) of 3 words or more;
+     - sections titled (case-insensitive) as acknowledg*, funding, conflict*, competing interest*,
+       author contribution*, data availability, ethic* statement, abbreviations, supplementary.
+     Each paragraph carries a section label:
+       - methods: sec-type contains "method" or "material", or the title matches
+         /method|material|experimental (procedure|section|design)|patients and|study design|statistical analys/;
+       - abstract;
+       - other.
+   Tokenisation (Q and R): NFKC, lowercase, tokens = maximal runs of [a-z]; drop tokens of length 1. Numbers,
+     punctuation and citation markers disappear.
+   R: the whole .txt is tokenised. Its header block and reference list stay in, but they can only match Q text
+     that survived the Q filters.
+
+3. Fingerprints and candidate pairs (verbatim arm, primary)
+   - Shingles: 8 consecutive tokens. Hash: 64-bit polynomial rolling hash over per-token 64-bit ids, where a token
+     id is the first 8 bytes of blake2b(token).
+   - Sampling: keep a shingle iff hash mod 8 == 0, on both sides.
+   - Q index: sorted array of Q fingerprints with their Q-paper ids.
+   - Single streaming pass over R: for each R doc, find its sampled fingerprints in the Q index. Record the
+     document frequency df(f) = number of R docs containing f, and the (q, r, f) hits.
+   - Rare fingerprint: df(f) <= 50.
+   - Candidate pair (q, r): r is not q (any version, same DOI, or same PMID), and q and r share >= 4 distinct rare
+     fingerprints.
+
+4. Alignment and pair features
+   For each candidate pair, exact alignment on full (unsampled) 8-shingles:
+   - Matched token positions in q are merged into runs, joining gaps of <= 10 tokens.
+   - A run counts if it has >= 12 q tokens and contains no fingerprint with df > 50.
+   - covered_words(q, r): the union of counted runs, in q tokens. It is computed separately for non-methods text
+     (abstract + other) and for methods text.
+   - longest_run, and frac = covered non-methods words / total non-methods words of q.
+   Pair metadata comes from both JATS XMLs (r's XML is fetched only for candidates):
+   - Authors: surname + first initial, normalised (NFKD ascii, lowercase), plus ORCID where present.
+     common_author = any match.
+   - Citation: q's reference list contains r's DOI, PMID or PMCID, or the reverse. cited = true.
+   - Dates: earliest of epub, ppub and pub-date, at month resolution.
+     - direction = r_earlier if r's date < q's date;
+     - direction = ambiguous if they are equal;
+     - otherwise the pair does not count for q.
+   - same_work: normalised titles equal, or one is a correction / erratum / retraction / expression of concern /
+     addendum / reply / preprint / version of the other. Detection is by JATS article-type or related-article
+     links. These pairs are excluded from every rate.
+   Category (Citron & Ginsparg): AU if common_author; else CI if cited; else UN.
+
+5. Paper-level outcomes (q in Q)
+   Primary, P150: q has at least one UN pair with direction = r_earlier and covered non-methods words >= 150.
+   Secondary outcomes, reported with the same rules:
+     - P50 and P300 (word thresholds 50 and 300);
+     - PFRAC: UN, r_earlier, frac >= 0.20;
+     - P150 including ambiguous direction;
+     - P150 counting methods text too (methods-inclusive);
+     - CI150: the same as P150 but for cited pairs;
+     - AU150: text recycling by common authors, >= 150 non-methods words;
+     - DUP: AU with frac >= 0.50, i.e. duplicate publication.
+
+6. Aggregation
+   Field: F01-F10 from Q. Year: q's publication year.
+   Country and institution: the first author's first affiliation in q's JATS.
+     - Country: the <country> element, mapped to ISO 3166 alpha-2. If absent, the last comma-separated token of
+       the affiliation string, matched against country names. Otherwise "unknown".
+     - Institution: a ROR ID in the affiliation (institution-id or an ror.org URL). Otherwise "no ROR".
+     - Department: the regex (Department|Dept\.?|Division|School|Faculty|Institute) of <words up to the next
+       comma>, normalised. It is reported only grouped into the field it names, never per institution.
+   Public tables:
+     - per field: n, count, rate, Wilson 95% CI, for every outcome;
+     - per year;
+     - per country, for countries with n >= 100 Q papers;
+     - per institution, for ROR institutions with n >= 50 Q papers;
+     - per field x country, for cells with n >= 100.
+   Model: logistic regression of P150 on field + year (categorical). Field differences are reported as
+   year-adjusted odds ratios against the pooled mean (deviation coding) with 95% CIs.
+   Pre-stated criterion for "fields differ": chi-square across the 10 fields p < 0.001, AND at least one pair of
+   fields with non-overlapping Wilson 95% CIs on P150.
+   Coverage indicator per field: the share of q's references (with DOI, PMID or PMCID) that are in R.
+   Individual authors and individual papers never appear in public outputs.
+
+7. Paraphrase arm (secondary, exploratory)
+   - Model: sentence-transformers/all-MiniLM-L6-v2, cosine similarity on L2-normalised embeddings.
+   - Document lead: for q, title + abstract from the XML. For r, the first 1,500 characters of the .txt body
+     after the header block (the header ends at the first line that follows the "Keywords"/licence block; the
+     exact rule is in code and noted in NOTES.md before the run).
+   - For each q: the top 10 r by lead cosine, excluding q itself and same_work.
+   - Paragraph level: q non-methods paragraphs of >= 40 words; r paragraphs (blank-line split) of >= 40 words.
+   - A paragraph pair counts if:
+     - cosine >= tau, and
+     - the q paragraph has < 30% of its words in verbatim-arm runs with that r.
+   - tau = max(0.85, the 99.99th percentile of paragraph-pair cosines over 2,000 random same-field (q, r) pairs
+     where r is a random R doc from Q's field). It is computed before any Q flag is inspected.
+   - Paper flag PARA: >= 3 counting paragraph pairs with one r in category UN with direction = r_earlier.
+   - Reported per field with the same tables. Labelled exploratory.
+
+8. Controls
+   C1 Planted verbatim:
+     - 300 synthetic queries. Each is a random R doc's prepared text with a 150-word passage spliced in from a
+       different random R doc.
+     - 150 queries use the passage verbatim; 150 use it with 10% of the words replaced by random vocabulary
+       words.
+     - Bars: recovery of the source pair >= 95% (verbatim) and >= 80% (10% edits).
+     - If C1 fails, the verbatim arm is reported as failed. No retuning without a dated amendment.
+   C2 Retraction Watch recall:
+     - Cases: retraction_watch.csv (downloaded 2026-12-11) rows whose Reason contains "Plagiarism of Text" or
+       "Plagiarism of Article", and whose OriginalPaperDOI maps to a PMCID in R.
+     - Run as extra queries, not counted in Q rates.
+     - Report: the share flagged by P150 or CI150 at any r.
+     - Separately, for "Duplication of Article": the share flagged by AU150 or DUP.
+     - No pass bar: the copied source may lie outside PMC, so this is a lower bound on recall.
+   C3 Precision (blind referee):
+     - Sample: 20 P150-flagged Q papers per field (all of them if fewer), uniformly at random, seed 1211. One
+       pair per paper (the pair with the most covered words).
+     - Each pair goes to a clean-room referee (clean-room -- claude -p --model claude-opus-5-5). The referee sees
+       the two matched passages with 200 words of context each, both author lists, both dates, the citation flag
+       and both section labels. It does not see the field, journal, country or institution.
+     - Verdict: one of PLAGIARISM_LIKE, SELF_OR_GROUP_REUSE, BOILERPLATE_OR_STANDARD, QUOTATION_OR_ATTRIBUTED,
+       SAME_WORK_OR_NOTICE, OTHER_LEGIT, UNSURE.
+     - Precision = PLAGIARISM_LIKE / (all - UNSURE), per field and pooled, with Wilson CIs.
+     - Precision-weighted field rates are reported next to raw rates.
+   C4 Same-group leakage: the share of C3 pairs that the referee labels SELF_OR_GROUP_REUSE, i.e. pairs the
+      author matcher missed. Reported as is.
+   C5 Paraphrase planted:
+     - 200 random R paragraphs of >= 60 words, paraphrased by claude -p (Haiku, prompt in code), inserted into
+       random R docs.
+     - Report recall of the paraphrase arm at tau. No bar (exploratory).
+
+9. Private outputs
+   - private/pairs.*: per-pair table and referee verdicts. Never released.
+   - Pairs the referee calls PLAGIARISM_LIKE go to the orchestrator for a decision on PubPeer or journal reports.
+     Nothing per-pair is posted by this lane.
+
+10. Release
+   - Public outputs:
+     - aggregate tables (section 6);
+     - figures;
+     - code;
+     - this FREEZE and NOTES.md;
+     - the control results (C1-C5 aggregated; no per-pair text, no DOIs of flagged papers).
+   - Study-level blind referee: at most 3 rounds, and only FATAL findings block release.
+   - Release route: science-publish (repo + Zenodo DOI, ORCID 0009-0006-2744-2599, honest AI disclosure,
+     egress-gate pass), then LAUNCH_FACTS.md. No posting on X.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it as below."
+title: "Verbatim text overlap without a detected shared author or citation in ~1M PubMed Central records (2016-2026): an exploratory screen, by field"
+authors:
+  - family-names: Pinho
+    given-names: Ricardo
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+license: CC-BY-4.0
+date-released: 2026-12-12
+repository-code: "https://github.com/rpinho/pmc-text-reuse-2026"
+keywords: [plagiarism, text reuse, research integrity, PubMed Central, scientometrics, pre-registration]

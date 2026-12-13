@@ -1,0 +1,25 @@
+{
+ "N": 998260,
+ "flags": 1358,
+ "raw_rate_pct": 0.13603670386472463,
+ "jobs": 220,
+ "unsure": 1,
+ "failed_calls": 0,
+ "sample_positive_share": 0.8447488584474886,
+ "flag_weighted_precision": 0.8577183939229517,
+ "weighted_rate_pct": 0.1166811831534238,
+ "weighted_rate_ci95_pct": [
+  0.10770997496237535,
+  0.12565239134447226
+ ],
+ "one_in": 857.0362186721251,
+ "weighted_rate_unsure_negative_pct": 0.11645763628713963,
+ "verdicts": {
+  "PLAGIARISM_LIKE": 185,
+  "BOILERPLATE_OR_STANDARD": 11,
+  "QUOTATION_OR_ATTRIBUTED": 11,
+  "OTHER_LEGIT": 6,
+  "SELF_OR_GROUP_REUSE": 6,
+  "UNSURE": 1
+ }
+}

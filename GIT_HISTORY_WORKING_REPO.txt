@@ -1,0 +1,22 @@
+5b00e11 2026-12-11 20:49:16 -0500 Freeze plagiarism/text-reuse pilot v1 and prior art, before any data analysis
+da62904 2026-12-11 21:04:55 -0500 Pipeline code: R fetch, Q prep, fingerprint index, alignment, classification, controls, referee, aggregation, paraphrase arm; amendments A0-A5 (pre-data)
+583d5f8 2026-12-11 21:08:25 -0500 NOTES: fabricated-references module dropped (prior art: Topaz et al. Lancet 2026; Zhao et al. 2026)
+6ae13e1 2026-12-11 21:08:51 -0500 Prior art: 2025-26 re-check, BMJ paper-mill classifier
+6901832 2026-12-12 09:50:21 -0500 Pilot v1 run: aggregate tables, C1 planted (verbatim pass, edited fail), C2 Retraction Watch recall; memory-bounded streaming
+0254865 2026-12-12 09:51:09 -0500 FREEZE_P2: phase-2 amendment (1M query set, ROR name matching, precision gate, recency check, country rules), before phase-2 data
+89dac75 2026-12-12 09:53:25 -0500 NOTES: phase-1 referee precision 0.496 triggers P2.3; declare P150v2 (A6) before computing it
+d497d89 2026-12-12 09:56:11 -0500 A6 P150v2 rescore: in-sample precision 0.684, phase-1 field rates under v2
+6d213da 2026-12-12 17:18:04 -0500 Phase 2: chunked run, fingerprint cache, sparse df, NOMETA fix; ROR name-match validation FAILED (0.851 < 0.90); aggregation and phase-2 referee scripts
+cee626f 2026-12-12 17:54:17 -0500 Phase 2 aggregate: field and year tables under P150 and P150v2, recency checks, NOMETA counts; memory-bounded loaders
+ed13697 2026-12-12 18:04:15 -0500 Phase-2 blind referee: precision and precision-weighted field rates; country and institution tables
+1036027 2026-12-12 18:43:20 -0500 A7 (P150v3): nested-paragraph dedup and A6(ii) mixed-support rule, declared after study-referee round 1, before phase-2 recomputation
+b4edb08 2026-12-12 18:52:33 -0500 A7 evaluation scripts (C1 v3, aggregation, aligned-passage referee, stratified precision); institution tables to private; NOTES time correction
+de7d48e 2026-12-12 18:52:37 -0500 Track phase-2 sampling and fetch scripts (used on 12-12); remove institution table from results/
+9cee929 2026-12-12 18:54:17 -0500 LICENSE for the release (original contributions only; third-party terms listed)
+656a6ac 2026-12-12 19:18:14 -0500 A7 phase-2 aggregate: P150v3 field, year and country tables; sensitivity counts
+d787a1c 2026-12-12 19:18:18 -0500 NOTES: time fix
+dd440fa 2026-12-12 19:27:22 -0500 A7 pair referee (aligned passages) and precision; REPORT/README rewritten for round 2; response to referee R1; release builder
+3478870 2026-12-12 19:27:39 -0500 build_release: exclude itself, quote grep globs
+59a2619 2026-12-12 19:44:46 -0500 Round-2 response: operational headline, post hoc status and gates disclosed, retrieval-inclusive implant-specific C1 (fails), sample manifest
+6fae55a 2026-12-12 19:44:46 -0500 build_release: include C1 v3b
+c26bc2d 2026-12-12 19:52:41 -0500 Round-3 edits (ACCEPT_WITH_EDITS): country tables withheld, wording and number fixes, R3 report and response

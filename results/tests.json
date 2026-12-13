@@ -1,0 +1,12 @@
+{
+ "n": 49954,
+ "chi2_field_P150": 29.508742530286703,
+ "dof": 9,
+ "p": 0.0005316182062751118,
+ "nonoverlapping_field_pairs_P150": 6,
+ "fields_differ_prestated": true,
+ "n_countries_ge100": 49,
+ "n_institutions_ge50": 0,
+ "share_with_ror": 0.07404812427433238,
+ "share_country_unknown": 0.24620650998919005
+}

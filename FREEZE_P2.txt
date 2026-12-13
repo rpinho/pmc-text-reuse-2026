@@ -1,0 +1,64 @@
+FREEZE_P2: phase 2 amendment (dated 2026-12-12)
+Written after the phase-1 pilot results and before any phase-2 data is fetched or analysed. The phase-1 blind
+referee had not finished when this was written. Everything in FREEZE.txt and amendments A0-A5 carries over
+unless changed here.
+
+P2.1 Query set Q2
+  - Universe: PMCIDs in the 2026-12-11 inventory (latest version) whose PMC-ids.csv.gz Year is 2016-2026,
+    minus the phase-1 Q.
+  - Sample: 1,000,000 PMCIDs drawn uniformly at random with seed 1212. Not stratified, so field shares follow
+    PMC. Phase-1 Q stays a separate stratified set.
+  - Field: same journal-MeSH rules (code/fields.py). Unmatched journals form their own group "F00 Unclassified".
+  - Text preparation, fingerprints, alignment, categories and outcomes: unchanged (FREEZE 2-5, A0-A2).
+  - The reference corpus R is the same 9.43M-document set and the same shards.
+
+P2.2 Institution by ROR name matching (new)
+  - Source: ROR v2.16 (2026-11-19, CC0).
+  - Labels used: names of type ror_display, label and alias. Acronyms are not used.
+  - Normalisation: NFKD ascii, lowercase, punctuation as space, collapsed whitespace. Labels shorter than
+    12 characters after normalisation are dropped.
+  - Match: the longest ROR label that appears as a whole-word substring of the first author's first
+    affiliation text.
+  - Ties between ROR records with the same label are resolved by the affiliation's country if known.
+    Otherwise the paper is unmatched.
+  - An embedded ROR ID in the JATS takes precedence over a name match.
+  - Validation, run on phase-1 papers that carry an embedded ROR ID:
+    - name-match precision = matched ROR == embedded ROR among matched papers;
+    - coverage = share matched.
+  - Gate: if precision < 0.90, the institution tables use embedded IDs only, and the name-match result is
+    reported as a failed check.
+  - Country: when the JATS country is absent, the matched ROR record's country is used (extends A4).
+  - Institution tables keep n >= 50. In phase 2 this n is papers in Q2.
+
+P2.3 Precision gate (from the phase-1 referee, C3)
+  - Pooled precision p = PLAGIARISM_LIKE / (all - UNSURE) over the phase-1 referee sample.
+  - If p >= 0.60: P150 stays as frozen.
+    - Phase-2 rates are reported raw and precision-weighted.
+    - Weights use the per-field phase-1 precision where that field has >= 10 refereed pairs, else pooled p.
+  - If p < 0.60: P150 is redefined BEFORE any phase-2 outcome is computed.
+    - The rule targets the dominant false-positive category in the phase-1 referee verdicts.
+    - The new definition is written as a dated amendment, re-checked on the phase-1 referee sample (its
+      precision reported), and frozen before phase-2 analysis.
+    - Phase-1 rates are then reported under both definitions.
+  - Phase-2 flagged pairs get their own blind-referee sample: 20 per field, seed 1212. Phase-2 precision is
+    reported next to the phase-1 weights.
+
+P2.4 Recency check on the year trend (pre-registered)
+  The phase-1 P150 rate fell in 2024-26. Before any statement about time, report P150 by year three ways:
+  (a) as frozen;
+  (b) counting only source papers r published <= 2015, a fixed source window that every query year can
+      draw on equally;
+  (c) counting only pairs whose r was published at least 2 years before q.
+  A year trend is described only if it holds under (b).
+
+P2.5 Country reporting rules
+  - Country rates are published only with Wilson CIs, n, the share of papers with unknown country, and a
+    statement that they describe PMC OA coverage (which journals deposit) and the first author's first
+    affiliation.
+  - They are never published as a ranking or used as a headline.
+  - No country rows with n < 100 (unchanged).
+
+P2.6 Compute venue
+  Phase 2 may run on the Mac Mini or on Google Cloud spot VMs. The method is identical; the venue is logged
+  in NOTES.md as a deviation of venue only. Cloud use requires the owner's own approval in this session,
+  a $100 cap, SPEND.md, and full teardown.
