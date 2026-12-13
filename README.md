@@ -1,5 +1,7 @@
 # Verbatim text overlap without a detected shared author or citation in ~1M PubMed Central records (2016–2026): an exploratory screen, by field
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25139739.svg)](https://doi.org/10.5281/zenodo.25139739)
+
 We drew 1,000,000 records from the PMC Article Datasets with publication years 2016–2026. Of the 998,260 with
 usable text, an amended screen flagged 0.136%. A flag means at least 150 normalized token positions outside sections
 labelled methods overlap with an earlier-dated record, where the screen detected neither a common author nor a citation link.
