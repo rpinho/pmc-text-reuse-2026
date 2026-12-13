@@ -36,3 +36,13 @@ Not done in this version:
 - the remaining reproduction fixes (PF_DIR roots, failure propagation, cache invalidation, `ror_match.py`
   guards).
 These are listed for the next version, with the paraphrase arm.
+
+## Confirmation pass (after release of v1.0)
+
+A clean-room confirmation pass (`referee/CONFIRMATION_R3.md`) checked each edit above: 17 made, 5 partly made, no
+FATAL defects. Fixed in v1.0.1:
+1. the per-code record counts in REPORT §4 are removed;
+2. the README A7 timing now says "first committed";
+3. A6 "aimed to keep" near-unique text;
+4. the corpus-size and CPU estimate in `run_all.sh` is removed;
+5. the display description gives the 1,600-token stop and the median-window fallback.

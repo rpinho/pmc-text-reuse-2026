@@ -101,8 +101,8 @@ All three series are lower in recent years. We do not claim that copying has dec
 element, else the embedded ROR record, else the last comma-separated part of the affiliation text. Usually that is
 the first author's first affiliation, but the code can fall back to the first available one. The study referee
 showed that the last fallback misreads US state abbreviations: an address ending "VA 22903" maps to the Holy See,
-"NC 27710" to New Caledonia and "MD 20892" to Moldova. Those three codes hold 353, 859 and 1,373 records, and
-other two-letter collisions are likely. We have not validated the fallback, so we don't publish per-country rates.
+"NC 27710" to New Caledonia and "MD 20892" to Moldova. Other two-letter collisions
+are likely. We have not validated the fallback, so we don't publish per-country rates.
 - What we can say: 120 codes reach 100 records, covering 760,811 records. 234,976 records (23.5%) have an
   unresolved country (`results/q2v3_country_summary.json`).
 - The phase-1 and earlier country tables use the same fallback and are withheld too.
@@ -178,8 +178,10 @@ Institutions are not released:
 - Sample: one pair per sampled record, the one with the most counted words (ties go to the lexicographically
   largest source key). Seed 1213, 20 per field.
 - Shown to a clean-room Claude Opus model:
-  - each counted run's query text next to an R window built from the first R occurrence of each matched shingle,
-    with up to 30 tokens of context (the frozen protocol said 200 words);
+  - counted runs, longest first, until the shown query text reaches about 1,600 tokens: each run's query text next
+    to an R window built from the first R occurrence of each matched shingle (or, when those occurrences are
+    dispersed, a window around their median), with up to 30 tokens of context (the frozen protocol said 200
+    words);
   - normalized author names and initials (up to 40), dates, the detector's citation flag, and the section label
     where each block starts.
 - Normalization drops punctuation, numbers and citation cues. Blinding is partial: the model does not see field,
@@ -240,9 +242,9 @@ Institutions are not released:
 | P150v2-as-run (A6) | after the phase-1 referee | 85 (0.170%) | 1,973 (0.198%) | phase 2: 150/219 (68.5%), excerpt prompts |
 | **P150v3 (A7)** | post hoc, after the phase-2 v2 results and study-referee round 1 | 60 (0.120%) | **1,358 (0.136%)** | phase 2: **185/219 (84.5%)**, aligned prompts |
 
-- **A6.** Phase-1 precision fell below the 0.60 gate. A6 excluded authorless sources and meeting items, kept only
-  near-unique text (as intended; the implementation was a veto) and dropped leaked front-matter paragraphs. It was declared before it was computed, but designed
-  from the phase-1 referee's reasons.
+- **A6.** Phase-1 precision fell below the 0.60 gate. A6 excluded authorless sources and meeting items, aimed to
+  keep only near-unique text (the implementation was a veto, see A7) and dropped leaked front-matter paragraphs. It
+  was declared before it was computed, but designed from the phase-1 referee's reasons.
 - **A7.** The study referee found two errors:
   - A6's near-unique rule had been built as a veto, so a passage with no near-unique support still counted;
   - nested paragraphs were extracted twice.

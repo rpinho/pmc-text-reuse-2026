@@ -6,6 +6,7 @@ authors:
     given-names: Ricardo
     orcid: "https://orcid.org/0009-0006-2744-2599"
 license: CC-BY-4.0
+version: "1.0.1"
 date-released: 2026-12-12
 doi: "10.5281/zenodo.25139739"
 repository-code: "https://github.com/rpinho/pmc-text-reuse-2026"

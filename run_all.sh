@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Reproduction OUTLINE, not a tested clean-start workflow. Missing inputs you must supply: data/inventory/latest.txt
 # (PMCID.version list from the PMC Article Datasets inventory manifest), PF_DIR with PMC-ids.csv.gz and data/journals.pkl
-# (journal -> MeSH, built from NLM's serials file), and a clean-room wrapper for the referee calls. Needs the ~135 GB corpus plus caches and indexes (total not measured) and many CPU-hours. Steps run from the repo root
+# (journal -> MeSH, built from NLM's serials file), and a clean-room wrapper for the referee calls. Steps run from the repo root
 # with a Python 3.12 venv at .venv (requirements.txt). Inputs are public; PF_DIR must hold NCBI's PMC-ids.csv.gz
 # and the journal-field map used by code/fields.py; sources/ror/ holds the ROR v2.16 JSON (Zenodo,
 # doi:10.5281/zenodo.24378467); sources/retraction_watch.csv is Crossref's Retraction Watch export.

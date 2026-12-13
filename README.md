@@ -41,7 +41,8 @@ plagiarism. How often uncredited copying actually happens, and the net direction
 - **Status of the rule:** the primary rule (P150v3) is a post hoc amendment, made after an AI study referee found
   two implementation errors in the earlier rule (a "near-unique text" requirement built as a veto, and nested
   paragraphs counted twice).
-  - It was committed before any phase-2 output under it, after a disclosed trial on the development sample.
+  - It was committed before the first committed phase-2 output under it (the local history can't show when outputs
+    were first generated), after a disclosed trial on the development sample.
   - It cut flags from 1,973 to 1,358.
   - The earlier results stay in `results/q2_*` as an exploratory screen.
 - **Planted-copy control (failed):** with retrieval included and only the implant's own words counted, the screen
